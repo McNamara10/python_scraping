@@ -1,0 +1,19 @@
+# Dati generati dallo scraper
+books.csv
+books_temp.csv
+
+# Documentazione privata (note di studio, non per il portfolio)
+_note_progetto/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# macOS
+.DS_Store
