@@ -1,5 +1,12 @@
 # Web Scraping di una Libreria Online
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/McNamara10/python_scraping/blob/main/Scraping_delle_pagine_di_una_libreria_online.ipynb)
+![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange?logo=jupyter&logoColor=white)
+![requests](https://img.shields.io/badge/requests-HTTP-green)
+![BeautifulSoup](https://img.shields.io/badge/BeautifulSoup4-Parsing-green)
+![pandas](https://img.shields.io/badge/pandas-CSV-150458?logo=pandas&logoColor=white)
+
 Progetto didattico di **Data Engineering** — raccolta automatica dei dati di 1000 libri dal sito demo [books.toscrape.com](https://books.toscrape.com/) tramite web scraping in Python.
 
 ---
@@ -74,22 +81,6 @@ Lo scraper:
 2. Naviga tutte le 50 pagine del catalogo
 3. Estrae i dati di ogni libro
 4. Salva il file `books.csv` nella stessa cartella
-
----
-
-## Scelte architetturali
-
-### Perché `requests.Session`?
-Una Session mantiene la connessione TCP aperta tra le richieste verso lo stesso host (HTTP keep-alive), evitando di rinegoziare l'handshake ad ogni pagina. Con 50 pagine da scaricare, questo riduce il numero di connessioni aperte da 50 a 1.
-
-### Perché il file temporaneo?
-Lo scraping di 50 pagine dura circa 2 minuti. In caso di interruzione (rete, standby, crash), il file `books_temp.csv` — aggiornato con append ad ogni pagina — preserva i dati già raccolti e permette di identificare esattamente da quale pagina ripartire.
-
-### Perché `None` invece di `'Unknown'` per i valori mancanti?
-Restituire la stringa `'Unknown'` in una colonna numerica crea una colonna con tipo `object` in pandas, rendendo impossibili operazioni come `.mean()`. Con `None`, pandas usa `NaN` (float) come sentinel, mantenendo il tipo numerico corretto.
-
-### Perché `urllib.robotparser` e non un semplice check HTTP?
-Un check `status_code == 200` verifica solo che il file esista. `RobotFileParser` legge e interpreta le direttive `Allow`/`Disallow` per ogni User-Agent, restituendo un vero booleano che indica se lo scraping è effettivamente consentito per quell'URL specifico.
 
 ---
 
